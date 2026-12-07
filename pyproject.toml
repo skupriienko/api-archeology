@@ -42,6 +42,12 @@ dev = [
 veteran-api-mdd-archeology = "veteran_api_mdd_archeology.cli:main"
 veteran-api-mdd-archeology-mcp = "veteran_api_mdd_archeology.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/veteran-api-mdd-archeology"
+Repository = "https://github.com/skupriienko/veteran-api-mdd-archeology.git"
+Interactive_Lab = "https://skupriienko.github.io/veteran-api-mdd-archeology/"
+Issues = "https://github.com/skupriienko/veteran-api-mdd-archeology/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
