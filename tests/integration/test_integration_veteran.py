@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from veteran_api_mdd_archeology.cli import main as cli_main
-from veteran_api_mdd_archeology.mcp_server import PROTOCOL_VERSION, run_stdio_server
+from api_archeology.cli import main as cli_main
+from api_archeology.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
 def test_integration_cli_all_subcommands(capsys: pytest.CaptureFixture[str]) -> None:

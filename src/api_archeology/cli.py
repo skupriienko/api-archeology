@@ -1,4 +1,4 @@
-"""Zero-dependency CLI for veteran-api-mdd-archeology."""
+"""Zero-dependency CLI for api-archeology."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ from .license_guard import verify_license_token
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="veteran-api-mdd-archeology",
+        prog="api-archeology",
         description="Veteran-API stability/sunset/schema-diff, MDD Linter, and Polyglot Lock.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

@@ -1,16 +1,16 @@
-"""Unit tests for veteran-api-mdd-archeology engines and license guard."""
+"""Unit tests for api-archeology engines and license guard."""
 from __future__ import annotations
 
 import pytest
 
-from veteran_api_mdd_archeology.engine import (
+from api_archeology.engine import (
     check_mdd_bijective_lint,
     check_polyglot_lock,
     diff_api_schema,
     score_veteran_stability,
     validate_sunset_headers,
 )
-from veteran_api_mdd_archeology.license_guard import issue_offline_token, verify_license_token
+from api_archeology.license_guard import issue_offline_token, verify_license_token
 
 
 def test_veteran_stability_scoring() -> None:

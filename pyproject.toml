@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "veteran-api-mdd-archeology"
-version = "1.0.0"
-description = "Zero-dependency API Evolution & Manifesto-Driven Development toolkit: Veteran-API stability scorer & sunset/schema-diff guard, MDD Linter spec->plan->test->code bijective gate, and Polyglot Lock cross-language schema/version parity verifier."
+name = "api-archeology"
+version = "1.0.1"
+description = "Prevent silent breaking API changes, missed RFC 8594 sunset windows, and spec-to-code drift: Lindy stability scorer, RFC 8594 Sunset validator, schema differ, MDD bijective linter, and polyglot version lock."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,20 +39,20 @@ dev = [
 ]
 
 [project.scripts]
-veteran-api-mdd-archeology = "veteran_api_mdd_archeology.cli:main"
-veteran-api-mdd-archeology-mcp = "veteran_api_mdd_archeology.mcp_server:main"
+api-archeology = "api_archeology.cli:main"
+api-archeology-mcp = "api_archeology.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/veteran-api-mdd-archeology"
-Repository = "https://github.com/skupriienko/veteran-api-mdd-archeology.git"
-Interactive_Lab = "https://skupriienko.github.io/veteran-api-mdd-archeology/"
-Issues = "https://github.com/skupriienko/veteran-api-mdd-archeology/issues"
+Homepage = "https://github.com/skupriienko/api-archeology"
+Repository = "https://github.com/skupriienko/api-archeology.git"
+Interactive_Lab = "https://skupriienko.github.io/api-archeology/"
+Issues = "https://github.com/skupriienko/api-archeology/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-veteran_api_mdd_archeology = ["py.typed"]
+api_archeology = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-"""Immutable data models for veteran-api-mdd-archeology."""
+"""Immutable data models for api-archeology."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

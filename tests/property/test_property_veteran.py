@@ -1,10 +1,10 @@
-"""Property-based tests for veteran-api-mdd-archeology."""
+"""Property-based tests for api-archeology."""
 from __future__ import annotations
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from veteran_api_mdd_archeology.engine import (
+from api_archeology.engine import (
     check_mdd_bijective_lint,
     diff_api_schema,
     score_veteran_stability,

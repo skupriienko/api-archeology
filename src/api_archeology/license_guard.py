@@ -1,4 +1,4 @@
-"""Offline and online HMAC-SHA256 commercial license verification for veteran-api-mdd-archeology."""
+"""Offline and online HMAC-SHA256 commercial license verification for api-archeology."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import hmac
 import os
 from typing import Any
 
-DEFAULT_HMAC_SECRET = "veteran-api-mdd-archeology-community-seed-secret"
+DEFAULT_HMAC_SECRET = "api-archeology-community-seed-secret"
 
 
 def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) -> str:

@@ -14,8 +14,8 @@ from .engine import (
 )
 from .license_guard import verify_license_token
 
-SERVER_NAME = "veteran-api-mdd-archeology-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "api-archeology-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

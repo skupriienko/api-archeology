@@ -1,10 +1,10 @@
-"""Mutation sensitivity tests for veteran-api-mdd-archeology."""
+"""Mutation sensitivity tests for api-archeology."""
 from __future__ import annotations
 
 import pytest
 
-from veteran_api_mdd_archeology.engine import check_polyglot_lock, validate_sunset_headers
-from veteran_api_mdd_archeology.license_guard import verify_license_token
+from api_archeology.engine import check_polyglot_lock, validate_sunset_headers
+from api_archeology.license_guard import verify_license_token
 
 
 def test_mutation_sunset_notice_boundary() -> None:

@@ -1,4 +1,4 @@
-"""Fuzz and resilience tests for veteran-api-mdd-archeology."""
+"""Fuzz and resilience tests for api-archeology."""
 from __future__ import annotations
 
 import io
@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from veteran_api_mdd_archeology.engine import (
+from api_archeology.engine import (
     check_polyglot_lock,
     score_veteran_stability,
     validate_sunset_headers,
 )
-from veteran_api_mdd_archeology.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from api_archeology.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_invalid_inputs_rejected() -> None:
