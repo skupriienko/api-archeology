@@ -16,7 +16,7 @@ def test_mutation_sunset_notice_boundary() -> None:
 def test_mutation_polyglot_lock_version_or_sha_mismatch() -> None:
     ver_drift = check_polyglot_lock([
         {"lang": "python", "version": "1.0.0", "schema_sha": "aaa"},
-        {"lang": "rust", "version": "1.0.1", "schema_sha": "aaa"},
+        {"lang": "rust", "version": "1.0.2", "schema_sha": "aaa"},
     ])
     assert ver_drift["locked"] is False
 
