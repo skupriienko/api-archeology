@@ -1,4 +1,5 @@
 """Fuzz and resilience tests for api-archeology."""
+
 from __future__ import annotations
 
 import io

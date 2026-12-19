@@ -1,4 +1,5 @@
 """Quickstart example for api-archeology."""
+
 from api_archeology import (
     check_mdd_bijective_lint,
     check_polyglot_lock,

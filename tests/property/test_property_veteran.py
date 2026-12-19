@@ -1,4 +1,5 @@
 """Property-based tests for api-archeology."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -30,7 +31,11 @@ def test_property_mdd_identical_sets_always_pass(ids: list[str]) -> None:
 
 
 @settings(max_examples=15, deadline=None)
-@given(keys=st.lists(st.text(alphabet="abcdef", min_size=1, max_size=4), min_size=1, max_size=5, unique=True))
+@given(
+    keys=st.lists(
+        st.text(alphabet="abcdef", min_size=1, max_size=4), min_size=1, max_size=5, unique=True
+    )
+)
 def test_property_identical_schema_is_non_breaking(keys: list[str]) -> None:
     schema = {k: "str" for k in keys}
     res = diff_api_schema(schema, schema)

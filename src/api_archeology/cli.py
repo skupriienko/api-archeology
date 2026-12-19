@@ -1,4 +1,5 @@
 """Zero-dependency CLI for api-archeology."""
+
 from __future__ import annotations
 
 import argparse
@@ -43,10 +44,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_mdd.add_argument("--tests", required=True, help="JSON array of test IDs.")
     p_mdd.add_argument("--code", required=True, help="JSON array of code IDs.")
 
-    p_lock = sub.add_parser("polyglot-lock", help="Verify cross-language version and schema parity.")
-    p_lock.add_argument("--manifests", required=True, help="JSON array of {lang, version, schema_sha}.")
+    p_lock = sub.add_parser(
+        "polyglot-lock", help="Verify cross-language version and schema parity."
+    )
+    p_lock.add_argument(
+        "--manifests", required=True, help="JSON array of {lang, version, schema_sha}."
+    )
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or commercial license token.")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or commercial license token."
+    )
     p_lic.add_argument("--token", default=None)
 
     return parser
@@ -60,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     exit_code = 0
 
     if args.command == "stability":
-        payload = score_veteran_stability(int(args.age_days), int(args.incidents), float(args.uptime))
+        payload = score_veteran_stability(
+            int(args.age_days), int(args.incidents), float(args.uptime)
+        )
     elif args.command == "sunset":
         payload = validate_sunset_headers(
             dict(json.loads(args.headers)),

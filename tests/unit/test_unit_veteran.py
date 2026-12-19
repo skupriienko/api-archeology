@@ -1,4 +1,5 @@
 """Unit tests for api-archeology engines and license guard."""
+
 from __future__ import annotations
 
 import pytest
@@ -23,10 +24,14 @@ def test_veteran_stability_scoring() -> None:
 
 
 def test_sunset_header_validation() -> None:
-    ok = validate_sunset_headers({"Deprecation": "true", "Sunset": "2027-06-01"}, now_date="2026-12-07")
+    ok = validate_sunset_headers(
+        {"Deprecation": "true", "Sunset": "2027-06-01"}, now_date="2026-12-07"
+    )
     assert ok["passed"] is True
 
-    too_soon = validate_sunset_headers({"Deprecation": "true", "Sunset": "2026-12-10"}, now_date="2026-12-07")
+    too_soon = validate_sunset_headers(
+        {"Deprecation": "true", "Sunset": "2026-12-10"}, now_date="2026-12-07"
+    )
     assert too_soon["passed"] is False
 
     missing = validate_sunset_headers({"Deprecation": "true"})
@@ -53,10 +58,12 @@ def test_mdd_bijective_lint_and_polyglot_lock() -> None:
     assert drift["missing_in_plan"] == ("R2",)
     assert drift["orphan_code_ids"] == ("R3",)
 
-    locked = check_polyglot_lock([
-        {"lang": "python", "version": "1.2.0", "schema_sha": "abc123"},
-        {"lang": "rust", "version": "1.2.0", "schema_sha": "abc123"},
-    ])
+    locked = check_polyglot_lock(
+        [
+            {"lang": "python", "version": "1.2.0", "schema_sha": "abc123"},
+            {"lang": "rust", "version": "1.2.0", "schema_sha": "abc123"},
+        ]
+    )
     assert locked["locked"] is True
 
 

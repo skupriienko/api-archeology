@@ -1,4 +1,5 @@
 """Core Veteran-API, MDD Linter, and Polyglot Lock engines."""
+
 from __future__ import annotations
 
 import math
@@ -14,7 +15,9 @@ from .models import (
 )
 
 
-def score_veteran_stability(age_days: int, incidents: int = 0, uptime: float = 0.999) -> dict[str, Any]:
+def score_veteran_stability(
+    age_days: int, incidents: int = 0, uptime: float = 0.999
+) -> dict[str, Any]:
     """Compute Lindy-weighted stability score for a legacy API endpoint (#158)."""
     if age_days < 0 or incidents < 0:
         raise ValueError("age_days and incidents must be non-negative")
@@ -52,7 +55,9 @@ def validate_sunset_headers(
         raise ValueError("min_notice_days must be non-negative")
 
     norm = {k.lower(): v.strip() for k, v in headers.items()}
-    has_dep = norm.get("deprecation", "").lower() in {"true", "1", "yes"} or bool(norm.get("deprecation"))
+    has_dep = norm.get("deprecation", "").lower() in {"true", "1", "yes"} or bool(
+        norm.get("deprecation")
+    )
     raw_sunset = norm.get("sunset")
     has_sunset = bool(raw_sunset)
     ref_date = date.fromisoformat(now_date) if now_date else datetime.now(UTC).date()
@@ -83,7 +88,11 @@ def validate_sunset_headers(
 
     days_left = (sunset_dt - ref_date).days
     passed = days_left >= min_notice_days
-    reason = "Valid sunset notice window" if passed else f"Insufficient notice window ({days_left}d < {min_notice_days}d)"
+    reason = (
+        "Valid sunset notice window"
+        if passed
+        else f"Insufficient notice window ({days_left}d < {min_notice_days}d)"
+    )
     report = SunsetValidationReport(
         has_deprecation=has_dep,
         has_sunset=has_sunset,
@@ -157,13 +166,15 @@ def check_polyglot_lock(manifests: list[dict[str, str]]) -> dict[str, Any]:
         ver = str(m.get("version", "")).strip()
         sha = str(m.get("schema_sha", "")).strip()
         if ver != expected_ver or sha != expected_sha:
-            drifts.append({
-                "lang": lang,
-                "version": ver,
-                "schema_sha": sha,
-                "expected_version": expected_ver,
-                "expected_schema_sha": expected_sha,
-            })
+            drifts.append(
+                {
+                    "lang": lang,
+                    "version": ver,
+                    "schema_sha": sha,
+                    "expected_version": expected_ver,
+                    "expected_schema_sha": expected_sha,
+                }
+            )
 
     report = PolyglotLockReport(
         locked=len(drifts) == 0 and bool(expected_ver) and bool(expected_sha),

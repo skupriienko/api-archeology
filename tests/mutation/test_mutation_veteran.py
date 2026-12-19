@@ -1,4 +1,5 @@
 """Mutation sensitivity tests for api-archeology."""
+
 from __future__ import annotations
 
 import pytest
@@ -9,21 +10,31 @@ from api_archeology.license_guard import verify_license_token
 
 def test_mutation_sunset_notice_boundary() -> None:
     headers = {"Deprecation": "true", "Sunset": "2027-01-06"}
-    assert validate_sunset_headers(headers, now_date="2026-12-07", min_notice_days=30)["passed"] is True
-    assert validate_sunset_headers(headers, now_date="2026-12-08", min_notice_days=30)["passed"] is False
+    assert (
+        validate_sunset_headers(headers, now_date="2026-12-07", min_notice_days=30)["passed"]
+        is True
+    )
+    assert (
+        validate_sunset_headers(headers, now_date="2026-12-08", min_notice_days=30)["passed"]
+        is False
+    )
 
 
 def test_mutation_polyglot_lock_version_or_sha_mismatch() -> None:
-    ver_drift = check_polyglot_lock([
-        {"lang": "python", "version": "1.0.0", "schema_sha": "aaa"},
-        {"lang": "rust", "version": "1.0.2", "schema_sha": "aaa"},
-    ])
+    ver_drift = check_polyglot_lock(
+        [
+            {"lang": "python", "version": "1.0.0", "schema_sha": "aaa"},
+            {"lang": "rust", "version": "1.0.2", "schema_sha": "aaa"},
+        ]
+    )
     assert ver_drift["locked"] is False
 
-    sha_drift = check_polyglot_lock([
-        {"lang": "python", "version": "1.0.0", "schema_sha": "aaa"},
-        {"lang": "rust", "version": "1.0.0", "schema_sha": "bbb"},
-    ])
+    sha_drift = check_polyglot_lock(
+        [
+            {"lang": "python", "version": "1.0.0", "schema_sha": "aaa"},
+            {"lang": "rust", "version": "1.0.0", "schema_sha": "bbb"},
+        ]
+    )
     assert sha_drift["locked"] is False
 
 

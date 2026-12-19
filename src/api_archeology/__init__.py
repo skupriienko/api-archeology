@@ -1,4 +1,5 @@
 """api-archeology: Veteran-API, MDD Linter, and Polyglot Lock."""
+
 from __future__ import annotations
 
 from .engine import (

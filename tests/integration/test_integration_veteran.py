@@ -1,4 +1,5 @@
 """End-to-end integration tests for CLI and MCP stdio server."""
+
 from __future__ import annotations
 
 import io
@@ -14,36 +15,51 @@ def test_integration_cli_all_subcommands(capsys: pytest.CaptureFixture[str]) -> 
     assert cli_main(["stability", "--age-days", "400", "--incidents", "1"]) == 0
     assert "lindy_score" in json.loads(capsys.readouterr().out)
 
-    assert cli_main([
-        "sunset",
-        "--headers",
-        '{"Deprecation":"true","Sunset":"2027-06-01"}',
-        "--now-date",
-        "2026-12-07",
-    ]) == 0
+    assert (
+        cli_main(
+            [
+                "sunset",
+                "--headers",
+                '{"Deprecation":"true","Sunset":"2027-06-01"}',
+                "--now-date",
+                "2026-12-07",
+            ]
+        )
+        == 0
+    )
     assert json.loads(capsys.readouterr().out)["passed"] is True
 
     assert cli_main(["schema-diff", "--old", '{"id":"int"}', "--new", '{"id":"str"}']) == 1
     assert json.loads(capsys.readouterr().out)["breaking"] is True
 
-    assert cli_main([
-        "mdd-lint",
-        "--spec",
-        '["R1"]',
-        "--plan",
-        '["R1"]',
-        "--tests",
-        '["R1"]',
-        "--code",
-        '["R1"]',
-    ]) == 0
+    assert (
+        cli_main(
+            [
+                "mdd-lint",
+                "--spec",
+                '["R1"]',
+                "--plan",
+                '["R1"]',
+                "--tests",
+                '["R1"]',
+                "--code",
+                '["R1"]',
+            ]
+        )
+        == 0
+    )
     assert json.loads(capsys.readouterr().out)["passed"] is True
 
-    assert cli_main([
-        "polyglot-lock",
-        "--manifests",
-        '[{"lang":"py","version":"1.0","schema_sha":"s1"},{"lang":"rs","version":"1.0","schema_sha":"s1"}]',
-    ]) == 0
+    assert (
+        cli_main(
+            [
+                "polyglot-lock",
+                "--manifests",
+                '[{"lang":"py","version":"1.0","schema_sha":"s1"},{"lang":"rs","version":"1.0","schema_sha":"s1"}]',
+            ]
+        )
+        == 0
+    )
     assert json.loads(capsys.readouterr().out)["locked"] is True
 
     assert cli_main(["verify-license"]) == 0
@@ -61,7 +77,10 @@ def test_integration_mcp_stdio_tools() -> None:
             "method": "tools/call",
             "params": {
                 "name": "vet_schema_diff_guard",
-                "arguments": {"old_schema": {"id": "int", "name": "str"}, "new_schema": {"id": "int"}},
+                "arguments": {
+                    "old_schema": {"id": "int", "name": "str"},
+                    "new_schema": {"id": "int"},
+                },
             },
         },
     ]
