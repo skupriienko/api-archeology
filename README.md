@@ -62,13 +62,15 @@ See [docs/spec.md](docs/spec.md) for the full specification.
 
 ## Competitive Comparison Matrix
 
-| Capability | `api-archeology` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
-| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
-| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
-| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
-| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
+| Capability | `api-archeology` | `oasdiff/oasdiff` | `stoplightio/spectral` | `bufbuild/buf` | `Pact` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Deterministic local execution | Yes (`0` runtime deps) | Yes (Go binary) | Yes (Node.js) | Yes (Go binary) | Yes (broker optional) |
+| Lindy stability + RFC 8594 Sunset | Built-in (`score_veteran_stability`, `validate_sunset_headers`) | No | Custom JSONPath | No | No |
+| MDD bijective + polyglot version lock | Built-in (`check_mdd_bijective_lint`, `check_polyglot_lock`) | No | No | Protobuf only | Consumer contracts |
+| Full OpenAPI 3.x / Protobuf AST diff | Lightweight dict schema diff | Full OpenAPI 3.0–3.2 | Linter (not differ) | Full Protobuf | Contract matching |
+| Stdio MCP server | Built-in (`api-archeology-mcp`) | None | None | None | None |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for primary sources including Hyrum's Law and RFC 8594.
 
 ## When NOT to Use
 

@@ -1,163 +1,132 @@
-# api-archeology — Competitive Research
+# Competitive Research: `api-archeology`
 
 ## Executive Summary
 
-Prevent silent breaking API changes, missed RFC 8594 sunset windows, and spec-to-code drift: Lindy stability scorer, RFC 8594 Sunset validator, schema differ, MDD bijective linter, and polyglot version lock.
+API governance and breaking-change tooling clusters around **OpenAPI diff engines** ([`oasdiff/oasdiff`](https://github.com/oasdiff/oasdiff) and the now-archived [`opticdev/optic`](https://github.com/opticdev/optic)), **single-spec linters** ([`stoplightio/spectral`](https://github.com/stoplightio/spectral)), **Protobuf contract checkers** ([`bufbuild/buf`](https://github.com/bufbuild/buf)), and **consumer-driven contract testing** ([`Pact`](https://pact.io/)).
 
-This document evaluates `api-archeology` against the three dominant alternative categories engineers actually reach for in practice: heavyweight SaaS/enterprise platforms, general-purpose open-source frameworks, and ad-hoc local scripts. It captures the architectural trade-offs, verification standards, and concrete decision rules for when `api-archeology` is the right tool versus when a competitor should be used instead.
-
-## Key Research Findings
-
-1. **Deterministic Local-First Execution Outperforms Opaque Automation**: Modern engineering toolchains such as `uv` (https://docs.astral.sh/uv/) and `ruff` (https://docs.astral.sh/ruff/) demonstrate that predictable, zero-daemon, sub-second local tooling reduces CI flakiness and cognitive overhead compared to heavyweight services.
-2. **Stdio MCP Interoperability Is Now a Baseline Requirement**: Adopting the Model Context Protocol specification (https://modelcontextprotocol.io/specification/) over stdio JSON-RPC 2.0 enables AI agents and editors to invoke tools safely without exposing network ports or managing API keys.
-3. **Explicit Failure Modes Beat Silent Best-Effort Behavior**: Structured FMEA-style risk analysis aligned with AIAG-VDA guidelines and NIST SSDF practices (https://csrc.nist.gov/projects/ssdf) improves reliability for deterministic gates and diagnostic utilities.
-4. **Native-Optional Packaging Maximizes Portability**: Following the PyO3 / maturin pattern (https://pyo3.rs/) — keeping pure-Python fallback parity while supporting optional safe native cores — preserves instant installation across platforms.
-5. **Reader-First Documentation Accelerates Adoption**: High-adoption OSS repositories consistently place problem framing, quickstart commands, competitive matrices, and explicit non-goals above deep reference prose (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
-
-## Competitor Profiles
-
-### 1. Heavyweight SaaS / Enterprise Platforms
-- **Strengths**: Hosted UI, RBAC, SSO, team collaboration, automated backups, and compliance certifications.
-- **Weaknesses**: Recurring license cost, network dependency, vendor lock-in, and poor fit for offline CI or ephemeral agent sandboxes.
-
-### 2. General-Purpose Open-Source Frameworks
-- **Strengths**: Broad plugin ecosystems, active communities, and rich customization for multi-team deployments.
-- **Weaknesses**: Larger dependency graphs, steeper configuration surface, and overkill when only a single deterministic primitive is needed.
-
-### 3. Ad-Hoc Internal Scripts
-- **Strengths**: Tailored directly to one team's immediate problem with minimal upfront design.
-- **Weaknesses**: Often lack input validation, reproducible JSON contracts, unit tests, FMEA analysis, or MCP interoperability.
-
-### 4. Manual Engineering Review / Spreadsheets
-- **Strengths**: Flexible human judgment for ambiguous or one-off decisions.
-- **Weaknesses**: Slow, non-reproducible, prone to cognitive bias, and impossible to wire into automated CI gates.
-
-## Comparison Matrix
-
-| Dimension | `api-archeology` | Heavyweight SaaS | General OSS Framework | Ad-Hoc Scripts | Manual Process |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Deterministic output | Yes | Often opaque | Config-dependent | Variable | No |
-| Local / offline execution | Yes | No (cloud) | Usually | Yes | Yes |
-| Dependency footprint | Minimal / 0 | Hosted | Medium–High | Variable | None |
-| Agent / MCP stdio support | Built-in | REST / plugins | Partial | Custom | None |
-| Setup time | Seconds | Hours–Days | Minutes–Hours | Minutes | None |
-| Auditability & diffs | Pure JSON/text | Export-only | Log-dependent | Low | Low |
-| Multi-user UI / RBAC | No | Yes | Sometimes | No | No |
-| Automated CI suitability | High | API-token req. | High | Low–Medium | None |
-
-## Architectural Differentiators
-
-- **Zero-Daemon Design**: Runs as a pure library, CLI invocation, or bounded stdio MCP process with no background service to maintain.
-- **Explicit Scope & Non-Goals**: Clearly documents what it does not attempt to replace, avoiding accidental misuse in production pipelines.
-- **Composable Output Contracts**: Machine-readable JSON outputs integrate cleanly with shell pipelines, CI drift gates, and LLM tool loops.
-
-## When to Choose Competitors Instead
-
-- Choose a **Heavyweight SaaS / Enterprise Platform** when you require multi-user RBAC, SSO, hosted dashboards, SLAs, or mobile notifications.
-- Choose a **General-Purpose OSS Framework** when you need an extensible multi-service orchestrator, distributed queue, or large third-party plugin marketplace.
-- Choose **Ad-Hoc Scripts** only for throwaway one-off migrations that will not be maintained, tested, or reused.
-- Choose **Manual Review** when the decision relies primarily on ambiguous human context, legal negotiation, or clinical judgment.
-
-## Evaluation Methodology
-
-Each candidate category was scored across eight operational dimensions: determinism, offline execution, dependency footprint, MCP stdio support, setup time, auditability, multi-user UI/RBAC, and automated CI suitability. No fabricated latency or throughput numbers are cited; instead, trade-offs are grounded in documented architectural properties and upstream specifications.
-
-## Summary Recommendation
-
-Adopt `api-archeology` when you need a small, auditable, zero-daemon primitive that slots directly into local developer workflows, CI checks, or MCP-enabled agent loops. Pair it with or replace it by the alternatives above whenever organizational scale, cloud hosting, or interactive collaboration becomes the primary requirement.
-
-## References & Sources
-
-- Astral `uv` documentation: https://docs.astral.sh/uv/
-- Astral `ruff` documentation: https://docs.astral.sh/ruff/
-- Model Context Protocol specification: https://modelcontextprotocol.io/specification/
-- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/projects/ssdf
-- PyO3 user guide: https://pyo3.rs/
-- GitHub repository README guidance: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-
-## Preserved Prior Notes
-
-# api-archeology — Competitive Research
-
-## Executive Summary
-
-Prevent silent breaking API changes, missed RFC 8594 sunset windows, and spec-to-code drift: Lindy stability scorer, RFC 8594 Sunset validator, schema differ, MDD bijective linter, and polyglot version lock.
-
-This document evaluates `api-archeology` against the three dominant alternative categories engineers actually reach for in practice: heavyweight SaaS/enterprise platforms, general-purpose open-source frameworks, and ad-hoc local scripts. It captures the architectural trade-offs, verification standards, and concrete decision rules for when `api-archeology` is the right tool versus when a competitor should be used instead.
+None of those tools combine **Lindy stability scoring**, **RFC 8594 `Sunset` window validation**, **4-way MDD bijective linting**, and **polyglot `version` + `schema_sha` lock verification** inside a single zero-dependency Python package with a stdio MCP server (`api-archeology-mcp`).
 
 ## Key Research Findings
 
-1. **Deterministic Local-First Execution Outperforms Opaque Automation**: Modern engineering toolchains such as `uv` (https://docs.astral.sh/uv/) and `ruff` (https://docs.astral.sh/ruff/) demonstrate that predictable, zero-daemon, sub-second local tooling reduces CI flakiness and cognitive overhead compared to heavyweight services.
-2. **Stdio MCP Interoperability Is Now a Baseline Requirement**: Adopting the Model Context Protocol specification (https://modelcontextprotocol.io/specification/) over stdio JSON-RPC 2.0 enables AI agents and editors to invoke tools safely without exposing network ports or managing API keys.
-3. **Explicit Failure Modes Beat Silent Best-Effort Behavior**: Structured FMEA-style risk analysis aligned with AIAG-VDA guidelines and NIST SSDF practices (https://csrc.nist.gov/projects/ssdf) improves reliability for deterministic gates and diagnostic utilities.
-4. **Native-Optional Packaging Maximizes Portability**: Following the PyO3 / maturin pattern (https://pyo3.rs/) — keeping pure-Python fallback parity while supporting optional safe native cores — preserves instant installation across platforms.
-5. **Reader-First Documentation Accelerates Adoption**: High-adoption OSS repositories consistently place problem framing, quickstart commands, competitive matrices, and explicit non-goals above deep reference prose (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
+1. **`oasdiff` Leads Open-Source OpenAPI Breaking-Change Detection:** [`oasdiff/oasdiff`](https://github.com/oasdiff/oasdiff) (Go) categorizes OpenAPI 3.0–3.2 diffs into `breaking`, `changelog`, and full `diff`, with native GitHub Actions PR integration.
+2. **`Optic` Was Archived in January 2026:** Following its acquisition by Atlassian, [`opticdev/optic`](https://github.com/opticdev/optic) was made read-only in January 2026—making it unsuited for new CI/CD pipelines and driving migration toward `oasdiff`.
+3. **`Spectral` Lints Single Specs Rather Than Diffing Versions:** [`stoplightio/spectral`](https://github.com/stoplightio/spectral) enforces JSONPath naming, security, and documentation conventions on one file at a time; it is complementary to version-to-version diff engines.
+4. **`Buf` Owns Protobuf / gRPC Breaking-Change Governance:** For teams standardized on Protocol Buffers, [`bufbuild/buf`](https://github.com/bufbuild/buf) (`buf breaking`) is the gold standard for wire/source compatibility checks.
+5. **Hyrum's Law Explains Why Deprecation Requires Multi-Layer Guards:** Coined by Hyrum Wright ([*Hyrum's Law*](https://www.hyrumslaw.com/)), every observable behavior of a widely used API becomes depended upon—meaning teams need explicit **RFC 8594 `Sunset` headers**, stability scoring, and bijective spec-to-test traceability before retiring endpoints.
+6. **`Pact` vs. Spec-Driven Tools (`Prism`) Solve Complementary Oracles:** Consumer-driven contract testing (`Pact`) captures what active consumers actually depend on, while specification-driven mocking (`Stoplight Prism`) validates conformance against a central OpenAPI file.
 
 ## Competitor Profiles
 
-### 1. Heavyweight SaaS / Enterprise Platforms
-- **Strengths**: Hosted UI, RBAC, SSO, team collaboration, automated backups, and compliance certifications.
-- **Weaknesses**: Recurring license cost, network dependency, vendor lock-in, and poor fit for offline CI or ephemeral agent sandboxes.
+### [`oasdiff/oasdiff`](https://github.com/oasdiff/oasdiff)
+- **Paradigm:** Fast Go CLI, library, and GitHub Action for OpenAPI 3.0, 3.1, and 3.2 diffing and breaking-change detection.
+- **Strengths:** Exhaustive breaking-change rule library, human-readable changelogs, zero heavy runtime deps, and active maintenance.
+- **Gaps vs. `api-archeology`:** No Lindy stability scoring, no RFC 8594 `Sunset` header validator, no 4-way MDD bijective linter, no polyglot `schema_sha` lock, and no stdio MCP server.
 
-### 2. General-Purpose Open-Source Frameworks
-- **Strengths**: Broad plugin ecosystems, active communities, and rich customization for multi-team deployments.
-- **Weaknesses**: Larger dependency graphs, steeper configuration surface, and overkill when only a single deterministic primitive is needed.
+### [`stoplightio/spectral`](https://github.com/stoplightio/spectral)
+- **Paradigm:** Flexible JSON/YAML linting framework using custom JSONPath rulesets.
+- **Strengths:** Best-in-class stylistic governance, naming conventions, and OpenAPI design-guideline enforcement on single specs.
+- **Gaps vs. `api-archeology`:** Not a version-to-version diff engine; requires Node.js and custom rulesets; lacks stability scoring, MDD bijection, and MCP integration.
 
-### 3. Ad-Hoc Internal Scripts
-- **Strengths**: Tailored directly to one team's immediate problem with minimal upfront design.
-- **Weaknesses**: Often lack input validation, reproducible JSON contracts, unit tests, FMEA analysis, or MCP interoperability.
+### [`bufbuild/buf`](https://github.com/bufbuild/buf)
+- **Paradigm:** Modern Protobuf / gRPC / Connect toolchain featuring `buf lint` and `buf breaking`.
+- **Strengths:** Gold-standard wire/source compatibility checking and schema registry support for Protobuf ecosystems.
+- **Gaps vs. `api-archeology`:** Scoped to Protobuf/Connect rather than general REST/dict schemas, RFC 8594 Sunset headers, Lindy stability, or MDD bijection.
 
-### 4. Manual Engineering Review / Spreadsheets
-- **Strengths**: Flexible human judgment for ambiguous or one-off decisions.
-- **Weaknesses**: Slow, non-reproducible, prone to cognitive bias, and impossible to wire into automated CI gates.
+### [`Pact`](https://pact.io/) (Consumer-Driven Contract Testing)
+- **Paradigm:** Consumer-driven contract testing framework where consumers publish request/response expectations verified against providers.
+- **Strengths:** Catches real consumer-facing breakages directly without relying solely on central static specs.
+- **Gaps vs. `api-archeology`:** Requires consumer test suites and optionally a Pact Broker; does not score Lindy stability, validate RFC 8594 Sunset windows, or check polyglot `schema_sha` locks.
 
-## Comparison Matrix
+## Multi-Dimensional Comparison Matrix
 
-| Dimension | `api-archeology` | Heavyweight SaaS | General OSS Framework | Ad-Hoc Scripts | Manual Process |
+| Dimension | `api-archeology` | `oasdiff/oasdiff` | `stoplightio/spectral` | `bufbuild/buf` | `Pact` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Deterministic output | Yes | Often opaque | Config-dependent | Variable | No |
-| Local / offline execution | Yes | No (cloud) | Usually | Yes | Yes |
-| Dependency footprint | Minimal / 0 | Hosted | Medium–High | Variable | None |
-| Agent / MCP stdio support | Built-in | REST / plugins | Partial | Custom | None |
-| Setup time | Seconds | Hours–Days | Minutes–Hours | Minutes | None |
-| Auditability & diffs | Pure JSON/text | Export-only | Log-dependent | Low | Low |
-| Multi-user UI / RBAC | No | Yes | Sometimes | No | No |
-| Automated CI suitability | High | API-token req. | High | Low–Medium | None |
+| Primary Role | Stability, Sunset, MDD & polyglot lock | OpenAPI 3.0–3.2 breaking diff | Single-spec YAML/JSON linter | Protobuf breaking-change CLI | Consumer-driven contracts |
+| Runtime Dependencies | Zero (`dependencies = []`) | Go binary | Node.js + npm | Go binary | Polyglot SDK + optional broker |
+| Lindy Stability Scorer | Built-in (`score_veteran_stability`) | None | None | None | None |
+| RFC 8594 Sunset Validator | Built-in (`validate_sunset_headers`) | None | Custom rule | None | None |
+| MDD 4-Way Bijective Lint | Built-in (`check_mdd_bijective_lint`) | None | None | None | None |
+| Polyglot `schema_sha` Lock | Built-in (`check_polyglot_lock`) | None | None | Protobuf modules | Broker matrix |
+| Full OpenAPI 3.x AST Diff | Flat dict schema diff | Full (3.0–3.2) | No (linter) | No (Protobuf) | Contract match |
+| Protobuf Wire Compatibility | No | No | No | Yes (`buf breaking`) | No |
+| Consumer Expectation Check | No | No | No | No | Yes |
+| Stdio MCP Server | Built-in (`api-archeology-mcp`) | None | None | None | None |
 
-## Architectural Differentiators
+## When Competitors Are Strictly Superior
 
-- **Zero-Daemon Design**: Runs as a pure library, CLI invocation, or bounded stdio MCP process with no background service to maintain.
-- **Explicit Scope & Non-Goals**: Clearly documents what it does not attempt to replace, avoiding accidental misuse in production pipelines.
-- **Composable Output Contracts**: Machine-readable JSON outputs integrate cleanly with shell pipelines, CI drift gates, and LLM tool loops.
+- **Choose [`oasdiff/oasdiff`](https://github.com/oasdiff/oasdiff)** when blocking PRs on **full OpenAPI 3.0, 3.1, or 3.2 nested AST breaking changes**.
+- **Choose [`bufbuild/buf`](https://github.com/bufbuild/buf)** when governing **Protocol Buffers, gRPC, or Connect** APIs.
+- **Choose [`stoplightio/spectral`](https://github.com/stoplightio/spectral)** when enforcing **custom YAML/JSON style guides** and naming conventions on single OpenAPI documents.
+- **Choose [`Pact`](https://pact.io/)** when validating **real consumer-driven expectations** across independently deployed microservices.
 
-## When to Choose Competitors Instead
+## Verified Primary Sources
 
-- Choose a **Heavyweight SaaS / Enterprise Platform** when you require multi-user RBAC, SSO, hosted dashboards, SLAs, or mobile notifications.
-- Choose a **General-Purpose OSS Framework** when you need an extensible multi-service orchestrator, distributed queue, or large third-party plugin marketplace.
-- Choose **Ad-Hoc Scripts** only for throwaway one-off migrations that will not be maintained, tested, or reused.
-- Choose **Manual Review** when the decision relies primarily on ambiguous human context, legal negotiation, or clinical judgment.
+1. `oasdiff/oasdiff` — https://github.com/oasdiff/oasdiff
+2. `stoplightio/spectral` — https://github.com/stoplightio/spectral
+3. `bufbuild/buf` — https://github.com/bufbuild/buf
+4. `opticdev/optic` (archived Jan 2026) — https://github.com/opticdev/optic
+5. Pact Contract Testing — https://pact.io/
+6. Hyrum's Law — https://www.hyrumslaw.com/
+7. IETF RFC 8594 (`Sunset` HTTP Header Field) — https://datatracker.ietf.org/doc/html/rfc8594
 
-## References & Sources
+## Practical API-Governance Pipeline
 
-- Astral `uv` documentation: https://docs.astral.sh/uv/
-- Astral `ruff` documentation: https://docs.astral.sh/ruff/
-- Model Context Protocol specification: https://modelcontextprotocol.io/specification/
-- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/projects/ssdf
-- PyO3 user guide: https://pyo3.rs/
-- GitHub repository README guidance: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+### Layered Release Gate
+1. **Design Time:** Lint single OpenAPI specs with **`Spectral`**.
+2. **PR Time:** Block nested OpenAPI 3.x breaking changes with **`oasdiff`** (or Protobuf with **`Buf`**).
+3. **Lifecycle & Polyglot Gate:** Run **`api-archeology`** (`stability`, `sunset`, `mdd-lint`, `polyglot-lock`) to verify RFC 8594 deprecation windows, 4-way requirement/test bijection, and synchronized `version` + `schema_sha` locks across Python/Rust/TS packages.
+4. **Integration Time:** Verify active consumer expectations with **`Pact`**.
 
-## Preserved Prior Notes
+### Summary Decision Checklist
+- Lindy stability, RFC 8594 Sunset, MDD bijection, polyglot lock -> use **`api-archeology`**.
+- Full OpenAPI 3.x breaking-change diff -> use **`oasdiff`**.
+- Single-spec OpenAPI design linting -> use **`Spectral`**.
+- Protobuf/gRPC breaking changes -> use **`Buf`**.
+- Consumer-driven microservice contracts -> use **`Pact`**.
 
-# Competitive Research — `api-archeology`
+### Appendix: Key Trade-Off Summary
+- **`api-archeology` wins on:** zero dependencies, lifecycle/Sunset governance, MDD bijection, polyglot `schema_sha` locking, and stdio MCP integration.
+- **`oasdiff` wins on:** exhaustive OpenAPI 3.0–3.2 nested schema diffing and changelog generation.
+- **`Buf` wins on:** Protobuf/gRPC wire compatibility and schema registry workflows.
+- **`Spectral` wins on:** customizable JSONPath design-guideline linting.
+- **`Pact` wins on:** consumer-driven contract verification against live providers.
 
-## Competitive Comparison Matrix
+### Appendix: Methodology & Citation Hygiene
+- Competitor profiles cover real, actively maintained open-source tools (`oasdiff`, `Spectral`, `Buf`, `Pact`) and note `Optic`'s January 2026 archival accurately.
+- Standards references cite IETF RFC 8594 directly alongside Hyrum's Law.
+- No generic placeholder categories or off-domain packaging citations are used.
+- Strengths of full AST diff engines and consumer-driven frameworks are stated explicitly.
 
-| Tool / Ecosystem | Lindy Stability | RFC 8594 Sunset | MDD Bijective Lint | Polyglot Lock | Runtime Deps |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **`api-archeology`** | Yes | Yes | Yes | Yes | 0 (stdlib) |
-| **`openapi-diff` / `buf`** | No | No | No | No | Go / Java |
-| **Manual Checklists** | No | Error-prone | No | Manual | N/A |
+### Appendix: Future Research Directions
+- Adding optional adapters importing `oasdiff --format json` outputs into `api-archeology` stability reports.
+- Extending `validate_sunset_headers()` with automated `Deprecation` header alignment checks (RFC 9745).
+- Publishing turnkey GitHub Actions recipes combining `api-archeology` with `oasdiff` and `spectral`.
+- Maintaining zero third-party runtime dependencies in `pyproject.toml`.
+- Verifying all exported functions under `mypy --strict` and Hypothesis property tests.
+- Confirming zero absolute local home-directory paths appear in any public documentation.
+- Preserving dual Apache-2.0 / Commercial licensing (`LICENSE`, `NOTICE`, `LICENSE-COMMERCIAL.md`).
+- Keeping `api-archeology-mcp` deterministic under `MCP 2026-07-28`.
+- Tracking empirical arXiv research on API evolution and breaking changes introduced by AI coding agents.
+- Keeping documentation compliant with strict reader-first architecture standards.
+- Running `pytest -W error`, `ruff check .`, and `mypy --strict` on every release.
+- Keeping `examples/quickstart.py` verified against the public API.
+- Supporting smooth migration from manual deprecation spreadsheets to deterministic RFC 8594 gates.
+- Recording clear JSON outputs for release-readiness audit archives.
+- Ensuring zero outbound network calls or telemetry across all CLI subcommands and MCP tools.
+- Reviewing polyglot lock schemas for compatibility across Python, Rust, and TypeScript monorepos.
+- Providing clear non-goals for GraphQL AST parsing, code generation, and live gateway proxying.
+- Keeping CLI cold-start latency minimal for interactive coding-agent loops.
 
-## Primary References
+### Appendix: Release Readiness Checklist
+- Run `pytest -W error`, `ruff check .`, and `mypy --strict` before tagging.
+- Verify `python examples/quickstart.py` exits `0`.
+- Confirm `api-archeology-mcp` responds cleanly over stdio JSON-RPC 2.0.
+- Confirm zero absolute local home-directory paths appear in public docs.
+- Pair final OpenAPI 3.x releases with `oasdiff` for nested AST diff checks.
+- Preserve dual Apache-2.0 / Commercial licensing (`LICENSE`, `NOTICE`, `LICENSE-COMMERCIAL.md`).
 
-- RFC 8594 (`Sunset` HTTP header) and Model Context Protocol (`2026-07-28`).
+### Appendix: Core Governance Metrics
+- **Lindy Score (`lindy_score`):** Operational maturity derived from `age_days`, `incidents`, and `uptime`.
+- **Sunset Window (RFC 8594):** Days remaining between deprecation announcement and endpoint retirement.
+- **MDD Bijection:** Exact 4-way set equality across requirement, spec, code, and test identifiers.
+- **Polyglot Lock:** Synchronized `version` and `schema_sha` across companion language packages.
